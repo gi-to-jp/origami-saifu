@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>おりがみで長方形のさいふをつくろう</title>
+<meta name="description" content="15cmの折り紙1枚で作る、長方形の財布の折り方。お子さんと一緒に折るおうちの人向けに、手順ごとの短い動画と写真で説明します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: only light;   /* ブラウザの自動ダークモードで色が反転しないように */
+  --blue: #2575E0;       /* 撮影した紙の色（動画から測った値） */
+  --blue-ink: #1A5DBF;    /* 白地の上の文字・リンク用（白とのコントラスト 6.2:1） */
+  --blue-pale: #E7F0FC;
+  --ink: #1E2A3A;
+  --ink-sub: #4A5668;
+  --mat: #EEF0F2;         /* 撮影の机に近い明るい灰色 */
+  --line: #CCD2DA;
+  --white: #FFFFFF;
+  --kids: #FFE27A;        /* 子どもへの言い方の吹き出し */
+  --help: #C8322F;        /* おうちの人が手伝う所 */
+  --round: "Zen Maru Gothic", "BIZ UDPGothic", sans-serif;
+  --body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.85;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--blue-ink); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3 { font-family: var(--round); font-weight: 700; line-height: 1.45; letter-spacing: 0.03em; font-feature-settings: "palt"; text-wrap: balance; margin: 0; }
+h2 { font-size: 1.55rem; margin-bottom: 0.9rem; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 0.8em; text-wrap: pretty; }
+/* 文は文節の切れ目で折り返す（「折|り上げます」「す。」だけの行を作らない。Chrome・Edge で効く） */
+p, figcaption, .legend small, .trouble li { word-break: auto-phrase; }
+figcaption { text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.note { font-size: 0.88rem; color: var(--ink-sub); line-height: 1.7; }
+
+/* はじめ */
+.hero { padding: 28px 0 8px; }
+.hero h1 { font-size: clamp(1.9rem, 6.4vw, 2.7rem); line-height: 1.35; }
+.hero h1 .small { display: block; font-size: 0.5em; font-weight: 500; color: var(--blue-ink); letter-spacing: 0.08em; margin-bottom: 6px; }
+.hero .lead { margin-top: 14px; font-size: 1.05rem; }
+.hero figure { margin: 18px 0 0; }
+.hero figure img { width: 100%; border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.facts li { background: var(--blue-pale); color: var(--blue-ink); font-weight: 700; padding: 4px 12px; border-radius: 999px; font-size: 0.95rem; }
+
+section { padding: 40px 0 8px; }
+section.band { background: var(--mat); padding-bottom: 36px; margin-top: 36px; }
+
+/* 手順の地図 */
+.map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.map a { display: block; text-decoration: none; color: var(--ink); background: var(--white); border-radius: 10px; padding: 6px; }
+.map img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.map span { display: flex; align-items: center; gap: 4px; font-family: var(--round); font-weight: 700; font-size: 0.78rem; padding: 6px 0 0; line-height: 1.3; letter-spacing: -0.01em; }
+.map .tile { --s: 22px; font-size: 0.78rem; }
+
+/* 手順番号：角を折った青い折り紙 */
+.tile {
+  --s: 52px;
+  flex: none;
+  width: var(--s); height: var(--s);
+  display: grid; place-items: center;
+  font-family: var(--round); font-weight: 700; font-size: calc(var(--s) * 0.5); color: #fff;
+  background: linear-gradient(225deg, #fff 0 22%, rgba(30,42,58,.18) 22% 24%, var(--blue) 24%);
+  border-radius: 3px;
+}
+
+/* 用意するもの・記号 */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 14px; }
+.two figure { margin: 0; }
+.two img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+figcaption { font-size: 0.9rem; color: var(--ink-sub); margin-top: 6px; line-height: 1.5; }
+.legend { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.legend li { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 12px; background: var(--white); border-radius: 10px; padding: 10px 14px; }
+.legend svg { width: 84px; height: 24px; }
+.legend b { font-family: var(--round); }
+.legend small { display: block; color: var(--ink-sub); font-size: 0.88rem; }
+
+/* 動画 */
+.movie { position: relative; border-radius: 12px; overflow: hidden; background: #c9ccd0; }
+.movie video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.movie button {
+  position: absolute; right: 8px; bottom: 8px;
+  font: 700 0.8rem/1 var(--body); color: #fff; background: rgba(30,42,58,.72);
+  border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer;
+}
+
+/* 手順カード */
+.steps { list-style: none; margin: 0; padding: 0; }
+.step { padding: 28px 0 30px; border-top: 2px dashed var(--line); scroll-margin-top: 12px; }
+.step:first-child { border-top: 0; padding-top: 8px; }
+.step-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.step-head h3 { font-size: 1.35rem; }
+.help { display: inline-block; margin-bottom: 4px; font: 700 0.85rem/1.4 var(--round); color: var(--help); border: 2px solid var(--help); border-radius: 999px; padding: 1px 10px; }
+.step .movie { margin-bottom: 14px; }
+.say { position: relative; background: var(--kids); border-radius: 14px; padding: 10px 14px; margin: 12px 0 14px; font-size: 0.98rem; line-height: 1.7; }
+.say::before { content: "子どもには"; display: block; font: 700 0.8rem/1.4 var(--round); color: #7A5A00; }
+.ok { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; margin-top: 4px; }
+.ok img { width: 120px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 3px solid var(--blue); }
+.ok p { margin: 0; font-weight: 700; }
+.ok p::before { content: "こうなっていればOK"; display: block; font: 700 0.8rem/1.4 var(--round); color: var(--blue-ink); }
+.sub { font-family: var(--round); font-weight: 700; margin: 18px 0 8px; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 4px; }
+.trio figure { margin: 0; }
+.trio img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.tip { border-left: 4px solid var(--blue); padding: 2px 0 2px 12px; margin: 10px 0; }
+
+/* 折る前の図＋記号（座標は写真と同じ 1440x810） */
+.kigo { margin: 0 0 16px; }
+.kigo-pic svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--mat); forced-color-adjust: none; }
+.kigo figcaption { font-size: 0.95rem; color: var(--ink); }
+.kigo .halo { stroke: rgba(255,255,255,.9); stroke-width: calc(22 * var(--k)); fill: none; stroke-linecap: round; }
+.kigo .tani { stroke: var(--help); stroke-width: calc(10 * var(--k)); stroke-dasharray: calc(26 * var(--k)) calc(16 * var(--k)); fill: none; }
+.kigo .yama { stroke: var(--help); stroke-width: calc(10 * var(--k)); stroke-dasharray: calc(40 * var(--k)) calc(14 * var(--k)) calc(8 * var(--k)) calc(14 * var(--k)); fill: none; }
+.kigo .ya { stroke: var(--blue-ink); stroke-width: calc(10 * var(--k)); fill: none; stroke-linecap: round; marker-end: url(#ya-head); }
+.kigo .ya.k3 { stroke: #0E2A5C; marker-end: url(#ya-head-k3); }
+.kigo .ya.ura { stroke-dasharray: calc(18 * var(--k)) calc(14 * var(--k)); stroke-linecap: butt; }
+.kigo .yubi { stroke: var(--blue); stroke-width: calc(16 * var(--k)); fill: none; stroke-linecap: round; marker-end: url(#yubi-head); }
+
+/* うまくいかないとき */
+/* ngok */
+.ngok { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.ngok figure { margin: 0; }
+.ngok img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 3px solid var(--blue); }
+.ngok .km-ng img { border-color: var(--help); }
+.ngok figcaption { font-size: 0.85rem; line-height: 1.5; margin-top: 4px; }
+.ngok figcaption b { display: inline; margin: 0 4px 0 0; }
+.ngok .km-ng b { color: var(--help); }
+.ngok .km-ok b { color: var(--blue-ink); }
+/* /ngok */
+.trouble { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.trouble li { background: var(--white); border-radius: 12px; padding: 14px 16px; }
+.trouble b { font-family: var(--round); display: block; margin-bottom: 2px; }
+.pending { display: grid; place-items: center; min-height: 72px; border: 2px dashed var(--line); border-radius: 8px; color: var(--ink-sub); font-size: 0.85rem; text-align: center; padding: 8px; margin-top: 8px; }
+
+.pdf { display: inline-block; margin-top: 6px; font: 700 1rem/1.4 var(--round); color: #fff; background: var(--blue-ink); border-radius: 999px; padding: 10px 20px; text-decoration: none; }
+
+footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--ink-sub); }
+
+@media (min-width: 640px) {
+  body { font-size: 18px; }
+  .map { grid-template-columns: repeat(5, 1fr); }
+  .ok { grid-template-columns: 160px 1fr; }
+  .ok img { width: 160px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ya-head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1A5DBF" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></marker>
+    <marker id="ya-head-k3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0E2A5C" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></marker>
+    <marker id="yubi-head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2575E0" stroke="#fff" stroke-width="1"/></marker>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <h1><span class="small">おうちの人と いっしょに</span>おりがみで<br>長方形のさいふを<br>つくろう</h1>
+    <p class="lead">このページでは、折り紙の長方形の財布の折り方を説明します。お子さんと一緒に、<span class="nw">15cmの折り紙1枚</span>で作れます。</p>
+    <ul class="facts">
+      <li>15cmの折り紙1枚</li>
+      <li>手順は9つ</li>
+      <li>およそ10分</li>
+    </ul>
+    <figure>
+      <img src="media/hero.jpg" alt="青い折り紙で折った長方形の財布。上の部分に白い三角が見えている。" width="1600" height="900">
+    </figure>
+  </div>
+</header>
+
+<section id="asobu">
+  <div class="wrap">
+    <h2>できたら、こんなふうに遊べます</h2>
+    <p>中にお金やチケットを入れられます。お店屋さんごっこのお金や、おこづかいを入れて遊んでみましょう。</p>
+    <div class="movie">
+      <video data-loop src="media/asobu.mp4" poster="media/kansei.jpg" muted loop playsinline preload="none" aria-label="財布にチケットを入れて、ほかの人に手わたす動画（音なし）"></video>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="map">
+  <div class="wrap">
+    <h2>全体の流れ</h2>
+    <p class="note">番号を押すと、その手順へ移ります。</p>
+    <ol class="map">
+      <li><a href="#step1"><img src="media/ok1.jpg" alt="" loading="lazy"><span><i class="tile">1</i>半分に</span></a></li>
+      <li><a href="#step2"><img src="media/ok2.jpg" alt="" loading="lazy"><span><i class="tile">2</i>折り筋</span></a></li>
+      <li><a href="#step3"><img src="media/ok3.jpg" alt="" loading="lazy"><span><i class="tile">3</i>真ん中へ</span></a></li>
+      <li><a href="#step4"><img src="media/ok4.jpg" alt="" loading="lazy"><span><i class="tile">4</i>つぶす</span></a></li>
+      <li><a href="#step5"><img src="media/ok5.jpg" alt="" loading="lazy"><span><i class="tile">5</i>うしろへ</span></a></li>
+      <li><a href="#step6"><img src="media/ok6.jpg" alt="" loading="lazy"><span><i class="tile">6</i>1枚だけ</span></a></li>
+      <li><a href="#step7"><img src="media/ok7.jpg" alt="" loading="lazy"><span><i class="tile">7</i>下を折る</span></a></li>
+      <li><a href="#step8"><img src="media/ok8.jpg" alt="" loading="lazy"><span><i class="tile">8</i>もう一度</span></a></li>
+      <li><a href="#step9"><img src="media/ok9.jpg" alt="" loading="lazy"><span><i class="tile">9</i>裏も同じ</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="junbi">
+  <div class="wrap">
+    <h2>用意するもの</h2>
+    <p>15cmの折り紙を1枚。片面だけに色がついた、ふつうの折り紙を使います。色の面と白い面のどちらを上にするかで、できあがりの見た目が変わります。</p>
+    <div class="two">
+      <figure><img src="media/paper_color.jpg" alt="青い面を上にした折り紙" loading="lazy"><figcaption>色の面</figcaption></figure>
+      <figure><img src="media/paper_white.jpg" alt="白い面を上にした折り紙" loading="lazy"><figcaption>白い面。<b>こちらを上にして</b>始めます</figcaption></figure>
+    </div>
+    <p class="note">大きめの紙のほうが、小さな手でも折りやすくなります（何cmがよいかは試し折りで確かめ中）。</p>
+
+    <h2 style="margin-top:28px">記号の見かた</h2>
+    <p>各手順のはじめにある「折る前の図」に、次の記号を書き込んでいます。</p>
+    <ul class="legend">
+      <li>
+        <svg viewBox="0 0 84 24" aria-hidden="true"><line x1="2" y1="12" x2="82" y2="12" stroke="#C8322F" stroke-width="3" stroke-dasharray="7 5"/></svg>
+        <div><b>谷折り（手前に折る）</b><small>子どもには「線が谷になるように、手前にパタン」</small></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 84 24" aria-hidden="true"><line x1="2" y1="12" x2="82" y2="12" stroke="#C8322F" stroke-width="3" stroke-dasharray="12 4 3 4"/></svg>
+        <div><b>山折り（うしろに折る）</b><small>子どもには「お山になるように、うしろへ」</small></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 84 24" aria-hidden="true"><line x1="4" y1="12" x2="66" y2="12" stroke="#1A5DBF" stroke-width="3"/><path d="M64 4 L80 12 L64 20 Z" fill="#1A5DBF"/></svg>
+        <div><b>矢印（動かす向き）</b><small>紙を動かす向き。点線の矢印は、うしろ側へ回す動き。太い青い矢印は、指を入れる所</small></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="tooshi">
+  <div class="wrap">
+    <h2>まずは一度、最後まで通して見てみましょう</h2>
+    <p>お子さんと折る前に、おうちの人が全体の流れと、むずかしい所（手順4）をつかんでおくと安心です。</p>
+    <div class="movie">
+      <video src="media/tooshi.mp4" poster="media/tooshi.jpg" controls playsinline preload="none" aria-label="通しの動画"></video>
+    </div>
+    <p class="note" style="margin-top:8px">約3分10秒・読み上げとBGMあり。読み上げ：VOICEVOX:冥鳴ひまり　BGM：こんとどぅふぇ「マッタリが好き」HiLi-ひぃ-</p>
+  </div>
+</section>
+
+<section id="tejun">
+  <div class="wrap">
+    <h2>手順</h2>
+    <p class="note">短い動画は、くり返し流れます。画面に触らなくても、そのまま見ながら折れます。</p>
+    <ol class="steps">
+
+      <li class="step" id="step1">
+        <div class="step-head"><span class="tile">1</span><h3>半分に折る</h3></div>
+        <figure class="kigo"><div class="kigo-pic"><svg viewBox="0 0 1440 810" style="--k:1.15" role="img" aria-label="白い面を上にした折り紙の 3D の図。右半分が少し持ち上がっていて、真ん中の縦の線に谷折りの点線、右から左への矢印"><image href="media/k3d_1.jpg" x="0" y="0" width="1440" height="810"/><path class="halo" d="M 853.9 675.1 L 607.5 175.8"/><path class="tani" d="M 853.9 675.1 L 607.5 175.8"/><path class="halo" d="M 874.2 354.6 Q 681.1 325.0 587.2 496.3"/><path class="ya k3" d="M 874.2 354.6 Q 681.1 325.0 587.2 496.3"/></svg></div><figcaption>赤い点線で、右半分を左へ折ります。</figcaption></figure>
+        <div class="movie"><video data-loop src="media/step1.mp4" poster="media/ok1.jpg" muted loop playsinline preload="none" aria-label="手順1の動画"></video></div>
+        <p>白い面を上にして置きます。左右の端を合わせて、半分に折ります。</p>
+        <p class="say">「はしと はしを、ぴったり合わせてね」</p>
+        <div class="ok"><img src="media/ok1.jpg" alt="半分に折って、青い細長い長方形になった紙" loading="lazy"><p>青い長方形になった</p></div>
+      </li>
+
+      <li class="step" id="step2">
+        <div class="step-head"><span class="tile">2</span><h3>折り筋をつけて開く</h3></div>
+        <figure class="kigo"><div class="kigo-pic"><svg viewBox="0 0 1440 810" style="--k:1.15" role="img" aria-label="縦長の長方形の 3D の図。下半分が少し持ち上がっていて、真ん中の横の線に谷折りの点線、下から上への矢印"><image href="media/k3d_2.jpg" x="0" y="0" width="1440" height="810"/><path class="halo" d="M 871.8 341.2 L 575.2 486.9"/><path class="tani" d="M 871.8 341.2 L 575.2 486.9"/><path class="halo" d="M 778.9 526.8 Q 802.4 375.3 668.1 301.3"/><path class="ya k3" d="M 778.9 526.8 Q 802.4 375.3 668.1 301.3"/></svg></div><figcaption>赤い点線で、下を上へ折って折り筋をつけ、開きます。</figcaption></figure>
+        <div class="movie"><video data-loop src="media/step2.mp4" poster="media/ok2.jpg" muted loop playsinline preload="none" aria-label="手順2の動画"></video></div>
+        <p>もう一度半分に折って、しっかり折り筋をつけたら、開きます。</p>
+        <p class="say">「パタンと折って、またひらこう。線がついたかな？」</p>
+        <div class="ok"><img src="media/ok2.jpg" alt="真ん中に横の折り筋がついた長方形" loading="lazy"><p>真ん中に線がついた</p></div>
+      </li>
+
+      <li class="step" id="step3">
+        <div class="step-head"><span class="tile">3</span><h3>端を真ん中に合わせて折る</h3></div>
+        <p class="tip"><b>折る前に：</b>折った辺が上になるように、横向きに置きます。ここを間違えると、手順4で三角が下にできてしまいます。</p>
+        <div class="movie"><video data-loop src="media/oki.mp4" poster="media/ok_oki.jpg" muted loop playsinline preload="none" aria-label="紙を横向きに置き直す動画"></video></div>
+        <p class="sub">それから</p>
+        <figure class="kigo"><div class="kigo-pic"><svg viewBox="0 0 1440 810" style="--k:1.15" role="img" aria-label="横長の長方形の 3D の図。左右の端が持ち上がっていて、4分の1の所に谷折りの点線2本、外から真ん中への矢印"><image href="media/k3d_3.jpg" x="0" y="0" width="1440" height="810"/><path class="halo" d="M 597.9 596.0 L 487.9 321.4"/><path class="tani" d="M 597.9 596.0 L 487.9 321.4"/><path class="halo" d="M 438.6 500.5 Q 513.6 385.7 647.2 416.9"/><path class="ya k3" d="M 438.6 500.5 Q 513.6 385.7 647.2 416.9"/><path class="halo" d="M 970.2 488.2 L 823.9 236.3"/><path class="tani" d="M 970.2 488.2 L 823.9 236.3"/><path class="halo" d="M 992.8 306.7 Q 858.1 295.2 801.3 417.8"/><path class="ya k3" d="M 992.8 306.7 Q 858.1 295.2 801.3 417.8"/></svg></div><figcaption>赤い点線で、左右の端を真ん中の線まで折ります。</figcaption></figure>
+        <div class="movie"><video data-loop src="media/step3.mp4" poster="media/ok3.jpg" muted loop playsinline preload="none" aria-label="手順3の動画"></video></div>
+        <p>左右の端を、真ん中の線に合わせて折ります。</p>
+        <p class="say">「とびらを しめるみたいに、まんなかの線まで」</p>
+        <div class="ok"><img src="media/ok3.jpg" alt="左右から折って、真ん中にすき間がある形" loading="lazy"><p>真ん中にすき間ができた</p></div>
+      </li>
+
+      <li class="step" id="step4">
+        <div class="step-head"><span class="tile">4</span><div><span class="help">★おうちの人が手伝おう</span><h3>開いて三角につぶす</h3></div></div>
+        <p>いちばんむずかしい所です。3つに分けて見てみましょう。</p>
+        <figure class="kigo"><div class="kigo-pic"><svg viewBox="0 0 1440 810" style="--k:1.15" role="img" aria-label="手順3のあとの形の 3D の図。左の上の角が持ち上がっていて、内側の角から斜めの谷折りの点線2本と矢印、指を入れる所に青い矢印"><image href="media/k3d_4.jpg" x="0" y="0" width="1440" height="810"/><path class="halo" d="M 724.0 406.7 L 430.4 288.8"/><path class="tani" d="M 724.0 406.7 L 430.4 288.8"/><path class="halo" d="M 622.0 236.2 Q 499.1 316.4 532.4 459.3"/><path class="ya k3" d="M 622.0 236.2 Q 499.1 316.4 532.4 459.3"/><path class="halo" d="M 724.0 406.7 L 866.8 185.2"/><path class="tani" d="M 724.0 406.7 L 866.8 185.2"/><path class="halo" d="M 711.2 241.7 Q 833.4 237.0 879.6 350.2"/><path class="ya k3" d="M 711.2 241.7 Q 833.4 237.0 879.6 350.2"/><path class="halo" d="M 870.3 755.9 L 782.8 544.6"/><path class="yubi" d="M 870.3 755.9 L 782.8 544.6"/></svg></div><figcaption>赤い点線で上の角を三角に折って戻し、青い矢印の所（真ん中のすき間）に指を入れて開きます。</figcaption></figure>
+
+        <p class="sub">① 角を折って、折り筋をつける</p>
+        <div class="movie"><video data-loop src="media/step4a.mp4" poster="media/s4_before.jpg" muted loop playsinline preload="none" aria-label="左側の上の角を三角に折って戻す動画"></video></div>
+        <p>まず左側から。上の角を三角に折って、しっかり折り筋をつけたら、元に戻します。</p>
+
+        <p class="sub">② ふくろの中は、こう動きます</p>
+        <div class="movie"><video data-loop src="media/step4_3d.mp4" poster="media/step4_3d.jpg" muted loop playsinline preload="none" aria-label="手順4のしくみを3Dで見せる動画"></video></div>
+        <p>すき間に指を入れて、ふくろを開きます。いまつけた折り筋にそって、上の角を三角につぶします。</p>
+
+        <p class="sub">③ 左を開いてつぶし、右も同じように</p>
+        <div class="movie"><video data-loop src="media/step4b.mp4" poster="media/s4_open.jpg" muted loop playsinline preload="none" aria-label="左側を開いてつぶし、続けて右側も角を折ってから開いてつぶす動画"></video></div>
+        <p>左が終わったら、右も①から同じように折ります。</p>
+        <div class="trio">
+          <figure><img src="media/s4_before.jpg" alt="開く前" loading="lazy"><figcaption>開く前</figcaption></figure>
+          <figure><img src="media/s4_open.jpg" alt="ふくろを開いているところ" loading="lazy"><figcaption>開いた所</figcaption></figure>
+          <figure><img src="media/ok4.jpg" alt="三角につぶした後" loading="lazy"><figcaption>つぶした後</figcaption></figure>
+        </div>
+        <p class="say">「ふくろを ひらいて、ぺったんこにしよう」</p>
+        <div class="ok"><img src="media/ok4.jpg" alt="上に青い三角の屋根が2つ、下に白い四角が並んだ家の形" loading="lazy"><p>家の形になった</p></div>
+      </li>
+
+      <li class="step" id="step5">
+        <div class="step-head"><span class="tile">5</span><h3>両はしを、うしろに折る</h3></div>
+        <figure class="kigo"><div class="kigo-pic"><svg viewBox="0 0 1440 810" style="--k:1.15" role="img" aria-label="家の形の 3D の図。両はしが少しうしろへ曲がっていて、両はしの境目に山折りの一点鎖線、うしろへ回る点線の矢印"><image href="media/k3d_5.jpg" x="0" y="0" width="1440" height="810"/><path class="halo" d="M 531.2 649.5 L 462.0 261.1"/><path class="yama" d="M 531.2 649.5 L 462.0 261.1"/><path class="halo" d="M 349.0 481.6 Q 478.2 352.0 644.2 429.0"/><path class="ya ura k3" d="M 349.0 481.6 Q 478.2 352.0 644.2 429.0"/><path class="halo" d="M 1003.1 558.9 L 883.6 189.5"/><path class="yama" d="M 1003.1 558.9 L 883.6 189.5"/><path class="halo" d="M 1083.7 328.8 Q 911.6 275.9 803.0 419.6"/><path class="ya ura k3" d="M 1083.7 328.8 Q 911.6 275.9 803.0 419.6"/></svg></div><figcaption>赤い一点鎖線で、両はしをうしろへ折ります（山折り）。</figcaption></figure>
+        <div class="movie"><video data-loop src="media/step5.mp4" poster="media/ok5.jpg" muted loop playsinline preload="none" aria-label="手順5の動画"></video></div>
+        <p>両はしを、うしろに折ります（山折り）。裏返して折ってから、表に戻してもかまいません。</p>
+        <p class="say">「お山になるように、うしろへパタン」</p>
+        <div class="ok"><img src="media/ok5.jpg" alt="ほぼ正方形になった形" loading="lazy"><p>四角に近い形になった</p></div>
+      </li>
+
+      <li class="step" id="step6">
+        <div class="step-head"><span class="tile">6</span><h3>手前の1枚だけ折る</h3></div>
+        <figure class="kigo"><div class="kigo-pic"><svg viewBox="0 0 1440 810" style="--k:1.15" role="img" aria-label="手順5のあとの形の 3D の図。手前の1枚の下の角が少し持ち上がっていて、V字の谷折りの点線と、角を折り上げる矢印"><image href="media/k3d_6.jpg" x="0" y="0" width="1440" height="810"/><path class="halo" d="M 817.8 698.8 L 381.0 474.6"/><path class="tani" d="M 817.8 698.8 L 381.0 474.6"/><path class="halo" d="M 526.3 729.0 Q 499.8 535.6 672.5 444.4"/><path class="ya k3" d="M 526.3 729.0 Q 499.8 535.6 672.5 444.4"/><path class="halo" d="M 817.8 698.8 L 1042.2 329.7"/><path class="tani" d="M 817.8 698.8 L 1042.2 329.7"/><path class="halo" d="M 1066.7 597.4 Q 988.2 418.5 793.3 431.1"/><path class="ya k3" d="M 1066.7 597.4 Q 988.2 418.5 793.3 431.1"/></svg></div><figcaption>赤い点線で、手前の1枚だけ、下の角を折り上げます。</figcaption></figure>
+        <div class="movie"><video data-loop src="media/step6.mp4" poster="media/ok6.jpg" muted loop playsinline preload="none" aria-label="手順6の動画"></video></div>
+        <p>手前の1枚だけ、下の角を折り上げます。</p>
+        <p class="say">「いちばん上の1まいだけ、めくってね」</p>
+        <div class="ok"><img src="media/ok6.jpg" alt="下の白い部分に、2つの三角ができた形" loading="lazy"><p>下に白い三角が2つ</p></div>
+      </li>
+
+      <li class="step" id="step7">
+        <div class="step-head"><span class="tile">7</span><h3>下の部分を折る</h3></div>
+        <figure class="kigo"><div class="kigo-pic"><svg viewBox="0 0 1440 810" style="--k:1.15" role="img" aria-label="手順6のあとの形の 3D の図。下のとがった部分が少し持ち上がっていて、横の谷折りの点線と、下から上への矢印"><image href="media/k3d_7.jpg" x="0" y="0" width="1440" height="810"/><path class="halo" d="M 1082.6 416.5 L 400.6 571.1"/><path class="tani" d="M 1082.6 416.5 L 400.6 571.1"/><path class="halo" d="M 777.0 649.8 Q 850.8 469.0 706.2 337.8"/><path class="ya k3" d="M 777.0 649.8 Q 850.8 469.0 706.2 337.8"/></svg></div><figcaption>赤い点線で、下の部分を折り上げます。とがった先の半分が、青い部分から出る所で折ります。</figcaption></figure>
+        <div class="movie"><video data-loop src="media/step7.mp4" poster="media/ok7.jpg" muted loop playsinline preload="none" aria-label="手順7の動画"></video></div>
+        <p>下の部分を、点線の所で折ります。とがった先の半分が、青い部分から出るくらいの所です。</p>
+        <div class="ok"><img src="media/ok7.jpg" alt="手順7のあとの形" loading="lazy"><p>白い三角が上に出た</p></div>
+      </li>
+
+      <li class="step" id="step8">
+        <div class="step-head"><span class="tile">8</span><h3>もう一度折る</h3></div>
+        <figure class="kigo"><div class="kigo-pic"><svg viewBox="0 0 1440 810" style="--k:1.15" role="img" aria-label="手順7のあとの形の 3D の図。三角の高さの真ん中に、横の谷折りの点線。その下の三角の部分が少し持ち上がっていて、下から上への矢印"><image href="media/k3d_8.jpg" x="0" y="0" width="1440" height="810"/><path class="halo" d="M 1042.9 326.5 L 380.2 471.5"/><path class="tani" d="M 1042.9 326.5 L 380.2 471.5"/><path class="halo" d="M 745.7 555.3 Q 821.0 375.1 677.4 242.7"/><path class="ya k3" d="M 745.7 555.3 Q 821.0 375.1 677.4 242.7"/></svg></div><figcaption>赤い点線で、三角に折った部分を、さらに半分に折り上げます。点線は、三角の高さの真ん中です。</figcaption></figure>
+        <div class="movie"><video data-loop src="media/step8.mp4" poster="media/ok8.jpg" muted loop playsinline preload="none" aria-label="手順8の動画"></video></div>
+        <p>さらに、点線の所で折ります。手順7で折り上げた三角の部分を、半分に折り上げます。紙が厚くなるので、折り目を指でぎゅっと押さえて、しっかり折ります。</p>
+        <p class="say">「ゆびで アイロンをかけるみたいに、ぎゅーっと おさえてね」</p>
+        <div class="ok"><img src="media/ok8.jpg" alt="手順8のあとの形" loading="lazy"><p>表側ができた</p></div>
+      </li>
+
+      <li class="step" id="step9">
+        <div class="step-head"><span class="tile">9</span><h3>裏返して、裏も同じように折る</h3></div>
+        <figure class="kigo"><div class="kigo-pic"><svg viewBox="0 0 1440 810" style="--k:1.15" role="img" aria-label="表側ができた形の 3D の図。紙が少し傾いていて、左から右へ裏返す矢印"><image href="media/k3d_9.jpg" x="0" y="0" width="1440" height="810"/><path class="halo" d="M 351.0 408.7 Q 710.7 -65.5 1070.4 332.4"/><path class="ya k3" d="M 351.0 408.7 Q 710.7 -65.5 1070.4 332.4"/></svg></div><figcaption>左右に裏返します（上下ではありません）。</figcaption></figure>
+        <div class="movie"><video data-loop src="media/step9.mp4" poster="media/ok9.jpg" muted loop playsinline preload="none" aria-label="左右に裏返す動画"></video></div>
+        <p>左右に裏返します。上下に裏返すと、飾りの向きがそろわなくなります。</p>
+        <div class="ok"><img src="media/ok9.jpg" alt="裏返した後の形" loading="lazy"><p>裏返した後の形</p></div>
+        <p class="sub">裏も、手順6〜8と同じように</p>
+        <div class="movie"><video data-loop src="media/step9b.mp4" poster="media/kansei.jpg" muted loop playsinline preload="none" aria-label="裏側を手順6から8と同じように折る動画（2倍速）"></video></div>
+        <p class="note">動画は2倍の速さです。</p>
+        <div class="ok"><img src="media/kansei.jpg" alt="できあがった長方形の財布" loading="lazy"><p>できあがり！</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="komatta">
+  <div class="wrap">
+    <h2>うまくいかないとき</h2>
+    <ul class="trouble">
+      <li><b>最後に色の面が出てこない</b>最初に白い面を上にして置いたか確かめましょう。色の面を上にして始めると、白い財布になります。<div class="ngok"><figure class="km-ng"><img src="media/km1_ng.jpg" alt="失敗例：上が白く、下の帯が青い財布の 3D の図" loading="lazy"><figcaption><b>✕ 失敗例</b>色の面を上にして始めた。白い財布になる</figcaption></figure><figure class="km-ok"><img src="media/km1_ok.jpg" alt="正しい例：上が青く、下の帯が白い財布の 3D の図" loading="lazy"><figcaption><b>○ 正しい例</b>白い面を上にして始めた。色の面が出る</figcaption></figure></div></li>
+      <li><b>手順4の三角が下にできる・そろわない</b>手順3の前に、折った辺が上になるように置いたか確かめます。先に角を折って折り筋をつけておくと、きれいにつぶせます。<div class="ngok"><figure class="km-ng"><img src="media/km2_ng.jpg" alt="失敗例：白い四角が上、青い三角が下にできた形の 3D の図" loading="lazy"><figcaption><b>✕ 失敗例</b>折った辺を下にして置いた。三角が下にできる</figcaption></figure><figure class="km-ok"><img src="media/km2_ok.jpg" alt="正しい例：白い四角が下、青い三角が上にできた形の 3D の図" loading="lazy"><figcaption><b>○ 正しい例</b>折った辺を上にして置いた。三角が上にできる</figcaption></figure></div></li>
+      <li><b>ふくらんで閉じない</b>後半は紙が厚くなります。折るたびに、折り目を指でぎゅっと押さえましょう。定規の背やペンの後ろでなぞると、もっとしっかり折れます。<div class="ngok"><figure class="km-ng"><img src="media/km3_ng.jpg" alt="失敗例：折り上げた白い部分が開いて立っている財布の 3D の図" loading="lazy"><figcaption><b>✕ 失敗例</b>折り目を押さえていない。折った所が開く</figcaption></figure><figure class="km-ok"><img src="media/km3_ok.jpg" alt="正しい例：折り上げた白い部分がぴったり閉じている財布の 3D の図" loading="lazy"><figcaption><b>○ 正しい例</b>折り目をぎゅっと押さえた。ぴったり閉じる</figcaption></figure></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pdf">
+  <div class="wrap">
+    <h2>印刷して、お子さんの前に</h2>
+    <p>手順を1枚にまとめた紙を、お子さんの前に置いて使えます。画面を見なくても進められます。</p>
+    <a class="pdf" href="media/saifu_A4.pdf">印刷用PDFをひらく（A4・1枚）</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">メディアデザイン論2026　課題g　折り紙① 長方形の財布<br>参考：lifestylenb「財布の折り方」【財布1】、YouTube「Origami Wallet / 折り紙 財布 折り方」<br>読み上げ：VOICEVOX:冥鳴ひまり<br>BGM：こんとどぅふぇ「マッタリが好き」HiLi-ひぃ-</div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var loops = document.querySelectorAll('video[data-loop]');
+  loops.forEach(function (v) {
+    var box = v.parentNode;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    box.appendChild(btn);
+    var setLabel = function () { btn.textContent = v.paused ? '▶ 流す' : 'Ⅱ 止める'; };
+    btn.addEventListener('click', function () {
+      v.dataset.user = '1';
+      if (v.paused) { v.play(); } else { v.pause(); }
+    });
+    v.addEventListener('play', setLabel);
+    v.addEventListener('pause', setLabel);
+    setLabel();
+  });
+  if (reduce || !('IntersectionObserver' in window)) return;
+  // 画面に入った短い動画だけを流し、外に出たら止める（自分で止めた物は流さない）
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (v.dataset.user !== '1') { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.5 });
+  loops.forEach(function (v) { io.observe(v); });
+})();
+</script>
+</body>
+</html>
